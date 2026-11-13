@@ -264,7 +264,8 @@ def _raise(exc_type):
      "parameter 'set_aside': set_aside is only for contract or federal"),
     (lambda req: httpx.Response(400, json={"error": "invalid_parameter", "parameter": "state"}),
      "parameter 'state': invalid_parameter"),
-    (lambda req: httpx.Response(404, json={"error": "not_found"}), "Not found on MatchAwards"),
+    # get_opportunity names where opportunity ids come from (test_get_opportunity_404_says_where_...)
+    (lambda req: httpx.Response(404, json={"error": "not_found"}), "Not found on MatchAwards|No opportunity has this id"),
     (lambda req: httpx.Response(503, json={"error": "grants_unavailable", "message": "open grant list is stale"}),
      "Grant search is temporarily unavailable"),
     (lambda req: httpx.Response(503, json={"error": "timeout"}, headers={"Retry-After": "60"}),

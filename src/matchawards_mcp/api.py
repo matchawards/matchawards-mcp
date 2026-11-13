@@ -235,10 +235,18 @@ async def get(path: str, params: dict[str, Any] | None = None, not_found: str | 
     return data
 
 
+# get_one's 404: the id is no opportunity. Award ids look the same (18 digits) and are the usual mix-up.
+OPP_NOT_FOUND = (
+    "No opportunity has this id. Opportunity ids come from search_contracts, search_grants, search_jobs, my_matches "
+    "or show_results. An award id (from search_awards or get_company) is not one: show the award's url and "
+    "source_url, or pass the awardee's uei to get_company."
+)
+
+
 async def get_one(id: str, deadline: float | None = None) -> dict[str, Any]:
     """One opportunity: the API answers {as_of, result: {row..., description, contacts}}; return the row with as_of.
     `deadline` as in get()."""
-    data = await get(f"{SEARCH_PATH}/{id}", deadline=deadline)
+    data = await get(f"{SEARCH_PATH}/{id}", not_found=OPP_NOT_FOUND, deadline=deadline)
     result = data.get("result")
     if not isinstance(result, dict):
         raise fail("bad_response", "MatchAwards returned an unexpected API response (no result object).")

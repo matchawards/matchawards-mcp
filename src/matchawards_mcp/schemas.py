@@ -229,7 +229,8 @@ class AwardRow(GoLinked):
     """One award. Federal contract awards fill solicitation_number and contract_number; grant awards fill
     cfda_number and period, and their title is the recipient's name."""
 
-    id: Text = Field(None, strict=True, description="Award id; null when the award has no page on matchawards.com.")
+    id: Text = Field(None, strict=True, description="Award id; null when the award has no page on matchawards.com. "
+                     "Not an opportunity id: get_opportunity does not take it.")
     type: Text = Field(None, description="contract_award or grant_award.")
     title: Text = None
     awardee: Awardee | None = None

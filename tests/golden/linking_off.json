@@ -1409,7 +1409,7 @@
      "openWorldHint": false,
      "readOnlyHint": true
     },
-    "description": "Use this when the user wants the details of one search result, or who to contact about it.\n\nPass the id from a search result. Returns the result's row plus its description (up to 2000 characters), published points of contact (name and title only) and, when MatchAwards has them, ai: AI-generated notes (subcontracting and large-prime angles) and a summary. AI text is AI-generated: label it as such whenever you quote it. Example: id=\"117402307943537453\".\n\nPrint url, and sam_url for federal notices, as markdown links.\n\nDo not use for searching (search_contracts, search_grants, search_jobs), for fit or bid/no-bid questions (assess_opportunity) or for contact details beyond the published names and titles.",
+    "description": "Use this when the user wants the details of one search result, or who to contact about it.\n\nPass the id from a search_contracts, search_grants, search_jobs or my_matches result; award ids (search_awards, get_company) are not opportunity ids. Returns the result's row plus its description (up to 2000 characters), published points of contact (name and title only) and, when MatchAwards has them, ai: AI-generated notes (subcontracting and large-prime angles) and a summary. AI text is AI-generated: label it as such whenever you quote it. Example: id=\"117402307943537453\".\n\nPrint url, and sam_url for federal notices, as markdown links.\n\nDo not use for searching (search_contracts, search_grants, search_jobs), for fit or bid/no-bid questions (assess_opportunity) or for contact details beyond the published names and titles.",
     "inputSchema": {
      "properties": {
       "id": {
@@ -2035,7 +2035,7 @@
      "openWorldHint": false,
      "readOnlyHint": true
     },
-    "description": "Use this when the user asks who won government contracts or grants: past awards by NAICS, agency, state, awardee name or UEI, with amounts and dates.\n\nFilters: type (contract_award, grant_award or any), naics (up to 10 codes), agency (a name; the note says which agency it matched), state, awardee (part of a name), uei, keyword (matched in the title; a grant award's title is its recipient's name), awarded_within_days (1 to 1095, default 365), limit (1 to 50, default 20). If has_more is true, call again with cursor=next_cursor and the same filters. Example: naics=\"541512\", agency=\"Department of Veterans Affairs\". Pass several NAICS codes in one call.\n\nAward records may be incomplete, so say so. Head a grant award with its awardee name and CFDA number, not its title. Pass an awardee's uei to get_company for its full history.\n\nPrint each award's url and source_url as markdown links.\n\nDo not use for open opportunities to bid on (search_contracts, search_grants) or for one firm's history when its UEI is known (get_company).",
+    "description": "Use this when the user asks who won government contracts or grants: past awards by NAICS, agency, state, awardee name or UEI, with amounts and dates.\n\nFilters: type (contract_award, grant_award or any), naics (up to 10 codes), agency (a name; the note says which agency it matched), state, awardee (part of a name), uei, keyword (matched in the title; a grant award's title is its recipient's name), awarded_within_days (1 to 1095, default 365), limit (1 to 50, default 20). If has_more is true, call again with cursor=next_cursor and the same filters. Example: naics=\"541512\", agency=\"Department of Veterans Affairs\". Pass several NAICS codes in one call.\n\nAward records may be incomplete, so say so. Head a grant award with its awardee name and CFDA number, not its title. Pass an awardee's uei to get_company for its full history.\n\nPrint each award's url and source_url as markdown links; they are the award's details. An award id is not an opportunity id: get_opportunity does not take it.\n\nDo not use for open opportunities to bid on (search_contracts, search_grants) or for one firm's history when its UEI is known (get_company).",
     "inputSchema": {
      "properties": {
       "agency": {
@@ -2282,7 +2282,7 @@
           }
          ],
          "default": null,
-         "description": "Award id; null when the award has no page on matchawards.com.",
+         "description": "Award id; null when the award has no page on matchawards.com. Not an opportunity id: get_opportunity does not take it.",
          "title": "Id"
         },
         "matched_naics": {
@@ -2606,7 +2606,7 @@
      "openWorldHint": false,
      "readOnlyHint": true
     },
-    "description": "Use this when the user wants one firm's government award history and its UEI is known, e.g. from a search_awards row.\n\nReturns the firm's name and other spellings, location (city, state, country), totals for contract and grant awards, first and last award dates, top NAICS codes and agencies, and its 10 most recent awards. No contact details. Award records may be incomplete, so say so. Example: uei=\"C3KXNLTAAY98\".\n\nPrint each recent award's url and source_url as markdown links.\n\nDo not use for finding firms by name or NAICS (search_awards) or for contact details (none are available).",
+    "description": "Use this when the user wants one firm's government award history and its UEI is known, e.g. from a search_awards row.\n\nReturns the firm's name and other spellings, location (city, state, country), totals for contract and grant awards, first and last award dates, top NAICS codes and agencies, and its 10 most recent awards. No contact details. Award records may be incomplete, so say so. Example: uei=\"C3KXNLTAAY98\".\n\nPrint each recent award's url and source_url as markdown links; an award id is not an opportunity id, so get_opportunity does not take it.\n\nDo not use for finding firms by name or NAICS (search_awards) or for contact details (none are available).",
     "inputSchema": {
      "properties": {
       "uei": {
@@ -2777,7 +2777,7 @@
           }
          ],
          "default": null,
-         "description": "Award id; null when the award has no page on matchawards.com.",
+         "description": "Award id; null when the award has no page on matchawards.com. Not an opportunity id: get_opportunity does not take it.",
          "title": "Id"
         },
         "matched_naics": {
@@ -3597,7 +3597,7 @@
           }
          ],
          "default": null,
-         "description": "Award id; null when the award has no page on matchawards.com.",
+         "description": "Award id; null when the award has no page on matchawards.com. Not an opportunity id: get_opportunity does not take it.",
          "title": "Id"
         },
         "matched_naics": {

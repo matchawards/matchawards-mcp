@@ -254,7 +254,8 @@ def _ai(data: dict) -> dict | None:
 async def get_opportunity(id: OppId) -> OpportunityDetail:
     """Use this when the user wants the details of one search result, or who to contact about it.
 
-    Pass the id from a search result. Returns the result's row plus its description (up to 2000 characters),
+    Pass the id from a search_contracts, search_grants, search_jobs or my_matches result; award ids (search_awards,
+    get_company) are not opportunity ids. Returns the result's row plus its description (up to 2000 characters),
     published points of contact (name and title only) and, when MatchAwards has them, ai: AI-generated notes
     (subcontracting and large-prime angles) and a summary. AI text is AI-generated: label it as such whenever you
     quote it. Example: id="117402307943537453".
@@ -331,7 +332,8 @@ async def search_awards(
     Award records may be incomplete, so say so. Head a grant award with its awardee name and CFDA number, not its
     title. Pass an awardee's uei to get_company for its full history.
 
-    Print each award's url and source_url as markdown links.
+    Print each award's url and source_url as markdown links; they are the award's details. An award id is not an
+    opportunity id: get_opportunity does not take it.
 
     Do not use for open opportunities to bid on (search_contracts, search_grants) or for one firm's history when its
     UEI is known (get_company).
@@ -353,7 +355,8 @@ async def get_company(uei: Uei) -> Company:
     awards, first and last award dates, top NAICS codes and agencies, and its 10 most recent awards. No contact
     details. Award records may be incomplete, so say so. Example: uei="C3KXNLTAAY98".
 
-    Print each recent award's url and source_url as markdown links.
+    Print each recent award's url and source_url as markdown links; an award id is not an opportunity id, so
+    get_opportunity does not take it.
 
     Do not use for finding firms by name or NAICS (search_awards) or for contact details (none are available).
     """
