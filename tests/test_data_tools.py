@@ -383,7 +383,6 @@ async def test_a_long_description_is_cut_at_a_word_boundary(api):
     assert len(text) <= 2000 and text.endswith("word…")
 
 
-
 @pytest.mark.anyio
 async def test_get_opportunity_404_says_where_opportunity_ids_come_from(api):
     # An award id (search_awards, get_company) has the same 18-digit shape; the API answers 404 for it.
@@ -392,7 +391,7 @@ async def test_get_opportunity_404_says_where_opportunity_ids_come_from(api):
         await tools.get_opportunity("117598045529376358")
     assert e.value.outcome == "invalid_input"
     assert str(e.value) == ma_api.OPP_NOT_FOUND
-    for needle in ("search_contracts", "search_grants", "search_jobs", "my_matches", "search_awards", "get_company"):
+    for needle in ("search_contracts", "search_grants", "search_jobs", "search_awards", "get_company", "Check the id"):
         assert needle in str(e.value), needle
 
 
@@ -402,6 +401,8 @@ async def test_award_tools_say_their_ids_are_not_opportunity_ids():
     for name in ("search_awards", "get_company"):
         assert "get_opportunity does not take it" in tools_listed[name].description, name
     assert "award ids (search_awards" in tools_listed["get_opportunity"].description
+    for name in ("assess_opportunity", "find_teaming_partners"):
+        assert "(not an award id)" in tools_listed[name].description, name
     assert "get_opportunity does not take it" in json.dumps(tools_listed["search_awards"].output_schema)
 
 # --- show_results ---------------------------------------------------------------------------------------------

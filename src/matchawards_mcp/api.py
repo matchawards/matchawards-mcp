@@ -235,11 +235,12 @@ async def get(path: str, params: dict[str, Any] | None = None, not_found: str | 
     return data
 
 
-# get_one's 404: the id is no opportunity. Award ids look the same (18 digits) and are the usual mix-up.
+# get_one's 404. Award ids have the same 18-digit shape and were the mix-up seen in use; a typo or a stale id also
+# lands here, so the text covers both.
 OPP_NOT_FOUND = (
-    "No opportunity has this id. Opportunity ids come from search_contracts, search_grants, search_jobs, my_matches "
-    "or show_results. An award id (from search_awards or get_company) is not one: show the award's url and "
-    "source_url, or pass the awardee's uei to get_company."
+    "No opportunity has this id. Check the id, or search again: opportunity ids come from search_contracts, "
+    "search_grants and search_jobs results. An id from search_awards or get_company is an award id, not an "
+    "opportunity id: show that award's url and source_url instead."
 )
 
 

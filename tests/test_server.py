@@ -264,8 +264,7 @@ def _raise(exc_type):
      "parameter 'set_aside': set_aside is only for contract or federal"),
     (lambda req: httpx.Response(400, json={"error": "invalid_parameter", "parameter": "state"}),
      "parameter 'state': invalid_parameter"),
-    # get_opportunity names where opportunity ids come from (test_get_opportunity_404_says_where_...)
-    (lambda req: httpx.Response(404, json={"error": "not_found"}), "Not found on MatchAwards|No opportunity has this id"),
+    (lambda req: httpx.Response(404, json={"error": "not_found"}), "Not found on MatchAwards"),
     (lambda req: httpx.Response(503, json={"error": "grants_unavailable", "message": "open grant list is stale"}),
      "Grant search is temporarily unavailable"),
     (lambda req: httpx.Response(503, json={"error": "timeout"}, headers={"Retry-After": "60"}),
@@ -282,6 +281,8 @@ async def test_http_failures_become_tool_errors(api, reply, message):
     api.replies = [reply]
     with pytest.raises(ToolError, match=message):
         await tools.search_contracts()
+    if message == "Not found on MatchAwards":  # get_opportunity's 404 names where opportunity ids come from
+        message = "No opportunity has this id"
     with pytest.raises(ToolError, match=message):
         await tools.get_opportunity("7")
 

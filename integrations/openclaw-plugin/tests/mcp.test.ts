@@ -292,6 +292,7 @@ describe("failures throw with the server's words", () => {
       "Error executing tool get_company: 1 validation error for get_companyArguments",
       "Error executing tool search_awards: MatchAwards rejected the parameter 'agency': the query took too long to parse. Fix it and call again.",
       "Error executing tool get_opportunity: Not found on MatchAwards (not_found). Use an id from a search result.",
+      "Error executing tool get_opportunity: No opportunity has this id. Check the id, or search again.",
       "Unknown tool: nope",
       "Something else went wrong.",
     ]) {

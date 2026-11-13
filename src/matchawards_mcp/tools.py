@@ -254,8 +254,8 @@ def _ai(data: dict) -> dict | None:
 async def get_opportunity(id: OppId) -> OpportunityDetail:
     """Use this when the user wants the details of one search result, or who to contact about it.
 
-    Pass the id from a search_contracts, search_grants, search_jobs or my_matches result; award ids (search_awards,
-    get_company) are not opportunity ids. Returns the result's row plus its description (up to 2000 characters),
+    Pass the id from a search_contracts, search_grants or search_jobs result; award ids (search_awards, get_company)
+    are not opportunity ids. Returns the result's row plus its description (up to 2000 characters),
     published points of contact (name and title only) and, when MatchAwards has them, ai: AI-generated notes
     (subcontracting and large-prime angles) and a summary. AI text is AI-generated: label it as such whenever you
     quote it. Example: id="117402307943537453".
@@ -534,7 +534,7 @@ async def assess_opportunity(
     days left, set-aside match, similar past awards at the same agency, the firms that usually win such work and the
     usual award value.
 
-    Pass the id from a search result, and optionally my_naics (up to 10 codes) and my_set_aside to check the fit.
+    Pass the id from a search_contracts or search_grants result (not an award id), and optionally my_naics (up to 10 codes) and my_set_aside to check the fit.
     Similar awards come from MatchAwards' award records for the same NAICS at the same agency, or at all agencies
     when that agency has none (basis says which); sample gives the dates covered and whether every matching record
     was read, so state that span rather than a longer one.
@@ -604,7 +604,7 @@ async def find_teaming_partners(
     """Use this when the user wants possible teaming partners, subcontractors or primes for one opportunity: firms
     that won similar awards in the same state or at the same agency.
 
-    Pass the id from a search result, and optionally role (sub, prime or any). Returns up to 10 firms from
+    Pass the id from a search_contracts or search_grants result (not an award id), and optionally role (sub, prime or any). Returns up to 10 firms from
     MatchAwards' award records (same NAICS in the opportunity's state, then at its agency, else anywhere; sample
     gives the dates covered and whether every matching record was read), ranked by how many similar awards they
     won, each with a why line; get_company(uei) shows the history of a firm with a uei. No contact details.

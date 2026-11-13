@@ -165,7 +165,7 @@ const RETRYABLE_TEXT: RegExp[] = [
 const TOOL_ERROR_PREFIX = /^Error executing tool [A-Za-z0-9_]+: /;
 
 /** Rejections of the caller's input: never retryable, whatever upstream text they quote. */
-const INPUT_ERROR_TEXT = /^(MatchAwards rejected |Not found on MatchAwards)/;
+const INPUT_ERROR_TEXT = /^(MatchAwards rejected |Not found on MatchAwards|No opportunity has this id)/;
 
 /** Whether an `isError` text is worth retrying, and the wait it names, in seconds. */
 export function classifyToolError(raw: string): { retryable: boolean; retryAfter: number | null } {
