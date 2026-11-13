@@ -98,7 +98,8 @@ Cursor = Annotated[
     Field(description="next_cursor from the previous response. Pass it with the same filters to get the next page."),
 ]
 OppId = Annotated[
-    str, Field(pattern=r"^[A-Za-z0-9_-]{1,128}$", description="The id field of a search result.")
+    str, Field(pattern=r"^[A-Za-z0-9_-]{1,128}$", description="The id field of a search_contracts, search_grants or "
+               "search_jobs result; not an award id (search_awards, get_company).")
 ]
 AgencyName = Annotated[
     str | None,
@@ -252,7 +253,7 @@ def _ai(data: dict) -> dict | None:
 
 
 async def get_opportunity(id: OppId) -> OpportunityDetail:
-    """Use this when the user wants the details of one search result, or who to contact about it.
+    """Use this when the user wants the details of one opportunity from a search, or who to contact about it.
 
     Pass the id from a search_contracts, search_grants or search_jobs result; award ids (search_awards, get_company)
     are not opportunity ids. Returns the result's row plus its description (up to 2000 characters),
@@ -787,12 +788,13 @@ SHOWN_TYPES = ("federal", "state", "grant")  # the card shows contracts and gran
 # The rows are in the card (where the host draws it) and in this result's text: a short reply, not the list again.
 SHOWN_REPLY_HINT = "Keep the reply short: which ones to look at first and why; the card has the full rows."
 NOT_SHOWN_NOTE = ("show_results shows contracts and grants: ids from search_contracts or search_grants. Ids from "
-                  "search_jobs or search_awards, and unknown ids, are not shown.")
+                  "search_jobs, award ids (search_awards, get_company) and unknown ids are not shown.")
 
 
 async def show_results(
     ids: Annotated[list[OppId], Field(min_length=1, max_length=SHOW_MAX,
-                                      description="Ids from search results, in the order to show them.")],
+                                      description="Ids from search_contracts or search_grants results, in the order "
+                                      "to show them.")],
 ) -> ShownResults:
     """Use this last, after searching, to show the user the opportunities you picked as a card. Pass up to 10
     ids from search_contracts or search_grants results, best first. Keep your reply to a short summary; the card

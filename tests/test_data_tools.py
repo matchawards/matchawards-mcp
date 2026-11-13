@@ -403,6 +403,8 @@ async def test_award_tools_say_their_ids_are_not_opportunity_ids():
     assert "award ids (search_awards" in tools_listed["get_opportunity"].description
     for name in ("assess_opportunity", "find_teaming_partners"):
         assert "(not an award id)" in tools_listed[name].description, name
+    for name in ("get_opportunity", "assess_opportunity", "find_teaming_partners"):
+        assert "not an award id" in tools_listed[name].input_schema["properties"]["id"]["description"], name
     assert "get_opportunity does not take it" in json.dumps(tools_listed["search_awards"].output_schema)
 
 # --- show_results ---------------------------------------------------------------------------------------------

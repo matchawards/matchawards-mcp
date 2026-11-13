@@ -1409,11 +1409,11 @@
      "openWorldHint": false,
      "readOnlyHint": true
     },
-    "description": "Use this when the user wants the details of one search result, or who to contact about it.\n\nPass the id from a search_contracts, search_grants or search_jobs result; award ids (search_awards, get_company) are not opportunity ids. Returns the result's row plus its description (up to 2000 characters), published points of contact (name and title only) and, when MatchAwards has them, ai: AI-generated notes (subcontracting and large-prime angles) and a summary. AI text is AI-generated: label it as such whenever you quote it. Example: id=\"117402307943537453\".\n\nPrint url, and sam_url for federal notices, as markdown links.\n\nDo not use for searching (search_contracts, search_grants, search_jobs), for fit or bid/no-bid questions (assess_opportunity) or for contact details beyond the published names and titles.",
+    "description": "Use this when the user wants the details of one opportunity from a search, or who to contact about it.\n\nPass the id from a search_contracts, search_grants or search_jobs result; award ids (search_awards, get_company) are not opportunity ids. Returns the result's row plus its description (up to 2000 characters), published points of contact (name and title only) and, when MatchAwards has them, ai: AI-generated notes (subcontracting and large-prime angles) and a summary. AI text is AI-generated: label it as such whenever you quote it. Example: id=\"117402307943537453\".\n\nPrint url, and sam_url for federal notices, as markdown links.\n\nDo not use for searching (search_contracts, search_grants, search_jobs), for fit or bid/no-bid questions (assess_opportunity) or for contact details beyond the published names and titles.",
     "inputSchema": {
      "properties": {
       "id": {
-       "description": "The id field of a search result.",
+       "description": "The id field of a search_contracts, search_grants or search_jobs result; not an award id (search_awards, get_company).",
        "pattern": "^[A-Za-z0-9_-]{1,128}$",
        "title": "Id",
        "type": "string"
@@ -3326,7 +3326,7 @@
     "inputSchema": {
      "properties": {
       "id": {
-       "description": "The id field of a search result.",
+       "description": "The id field of a search_contracts, search_grants or search_jobs result; not an award id (search_awards, get_company).",
        "pattern": "^[A-Za-z0-9_-]{1,128}$",
        "title": "Id",
        "type": "string"
@@ -4272,7 +4272,7 @@
     "inputSchema": {
      "properties": {
       "id": {
-       "description": "The id field of a search result.",
+       "description": "The id field of a search_contracts, search_grants or search_jobs result; not an award id (search_awards, get_company).",
        "pattern": "^[A-Za-z0-9_-]{1,128}$",
        "title": "Id",
        "type": "string"

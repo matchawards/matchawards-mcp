@@ -239,8 +239,8 @@ async def get(path: str, params: dict[str, Any] | None = None, not_found: str | 
 # lands here, so the text covers both.
 OPP_NOT_FOUND = (
     "No opportunity has this id. Check the id, or search again: opportunity ids come from search_contracts, "
-    "search_grants and search_jobs results. An id from search_awards or get_company is an award id, not an "
-    "opportunity id: show that award's url and source_url instead."
+    "search_grants and search_jobs results. If the id came from search_awards or get_company, it is an award id, "
+    "not an opportunity id: show that award's url and source_url instead."
 )
 
 
