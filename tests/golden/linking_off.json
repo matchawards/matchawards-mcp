@@ -1413,7 +1413,7 @@
     "inputSchema": {
      "properties": {
       "id": {
-       "description": "The id field of a search_contracts, search_grants or search_jobs result; not an award id (search_awards, get_company).",
+       "description": "An opportunity's id from a search result (the tool says which searches); not an award id (search_awards, get_company).",
        "pattern": "^[A-Za-z0-9_-]{1,128}$",
        "title": "Id",
        "type": "string"
@@ -3326,7 +3326,7 @@
     "inputSchema": {
      "properties": {
       "id": {
-       "description": "The id field of a search_contracts, search_grants or search_jobs result; not an award id (search_awards, get_company).",
+       "description": "An opportunity's id from a search result (the tool says which searches); not an award id (search_awards, get_company).",
        "pattern": "^[A-Za-z0-9_-]{1,128}$",
        "title": "Id",
        "type": "string"
@@ -4272,7 +4272,7 @@
     "inputSchema": {
      "properties": {
       "id": {
-       "description": "The id field of a search_contracts, search_grants or search_jobs result; not an award id (search_awards, get_company).",
+       "description": "An opportunity's id from a search result (the tool says which searches); not an award id (search_awards, get_company).",
        "pattern": "^[A-Za-z0-9_-]{1,128}$",
        "title": "Id",
        "type": "string"
