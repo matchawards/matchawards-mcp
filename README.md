@@ -26,6 +26,10 @@ Award records may be incomplete (federal awards especially), so every award resu
 
 Every tool is read-only and needs no account (except `my_matches`, a hosted tool that exists only with account linking on; see Linked accounts): each declares `readOnlyHint`, `idempotentHint`, a title and `securitySchemes: [{"type": "noauth"}]` (in `_meta`). Results are structured: each tool publishes an `outputSchema` and returns `structuredContent`, with the same JSON as text for clients that read only text. Every result carries a `url` on matchawards.com (and a `sam_url` for federal notices), and the server asks the model to show them as markdown links. Links to matchawards.com carry `utm_source`, `utm_medium` and `utm_campaign` parameters naming the AI host the request came from (for example `utm_source=chatgpt`); links to other sites are left unchanged.
 
+### Changes in 1.1.8
+
+- `get_opportunity`: an id with no opportunity gets an answer that says where opportunity ids come from (`search_contracts`, `search_grants` and `search_jobs` results) and that an award id from `search_awards` or `get_company` is not one (show that award's `url` and `source_url` instead), in place of a bare "not found". The award tools, the award row's `id`, the `id` parameters of the opportunity tools and `show_results` say the same.
+
 ### Changes in 1.1.7
 
 - Linked accounts (hosted): `MATCHAWARDS_TOKEN_RESOURCE` names the resource the account API reports for a token this server takes, by default `MATCHAWARDS_RESOURCE`. It lets one server run under a second public URL (its own resource in the metadata and challenges) while the authorization server issues tokens for the first. Unset, nothing changes.
