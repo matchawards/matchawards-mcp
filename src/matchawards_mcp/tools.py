@@ -705,7 +705,8 @@ LINK_PROMPT = ("This needs the user to link their MatchAwards account (sign in w
 SIGNIN_PLUGIN_NAME = "MatchAwards - Contract Matches"
 SIGNIN_PLUGIN_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6af31d069ea0819199c31d365895df1e"
 NO_SIGNIN_NOTE = ("Signing in to MatchAwards isn't available in this ChatGPT plugin, so there are no saved matches to "
-                  "show. This is not an error: tell the user plainly. For their saved matches they can install the "
+                  "show. This is not an error: tell the user plainly. To see their own matches (sign in, or create a free "
+                  "account) they can install the "
                   f"{SIGNIN_PLUGIN_NAME} plugin, which has sign-in: give them {SIGNIN_PLUGIN_URL} as a markdown link "
                   "named after it. Then ask what their business does, find the codes with lookup_naics and call "
                   "search_contracts with naics set to them.")
