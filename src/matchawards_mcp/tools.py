@@ -701,9 +701,14 @@ LINK_PROMPT = ("This needs the user to link their MatchAwards account (sign in w
                "with naics set to them.")
 # my_matches' answer to ChatGPT while its connection offers no sign-in (linking.CHATGPT_SIGNIN off): no challenge,
 # which ChatGPT would show only as "internal error".
-NO_SIGNIN_NOTE = ("Signing in to MatchAwards isn't available in ChatGPT yet, so there are no saved matches to show. "
-                  "This is not an error: tell the user plainly, then ask what their business does, find the codes "
-                  "with lookup_naics and call search_contracts with naics set to them.")
+# The plugin that has sign-in: the second ChatGPT listing, served from its own host with OAuth.
+SIGNIN_PLUGIN_NAME = "MatchAwards - Contract Matches"
+SIGNIN_PLUGIN_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6af31d069ea0819199c31d365895df1e"
+NO_SIGNIN_NOTE = ("Signing in to MatchAwards isn't available in this ChatGPT plugin, so there are no saved matches to "
+                  "show. This is not an error: tell the user plainly. For their saved matches they can install the "
+                  f"{SIGNIN_PLUGIN_NAME} plugin, which has sign-in: give them {SIGNIN_PLUGIN_URL} as a markdown link "
+                  "named after it. Then ask what their business does, find the codes with lookup_naics and call "
+                  "search_contracts with naics set to them.")
 NO_NAICS_NOTE = ("The user's MatchAwards profile has no six-digit NAICS codes yet, so there is nothing to match. Ask "
                  "what their business does (or its NAICS codes if they know them), find the codes with lookup_naics "
                  "and call search_contracts with naics set to them, the profile_used state and set-aside, and the "

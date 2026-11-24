@@ -395,5 +395,6 @@ async def test_without_chatgpt_signin_a_linked_chatgpt_user_still_gets_matches(l
 
 
 def test_the_no_signin_note_says_it_is_not_an_error_and_falls_back_to_naics():
-    assert "isn't available in ChatGPT yet" in tools.NO_SIGNIN_NOTE and "not an error" in tools.NO_SIGNIN_NOTE
+    assert "isn't available in this ChatGPT plugin" in tools.NO_SIGNIN_NOTE and "not an error" in tools.NO_SIGNIN_NOTE
+    assert tools.SIGNIN_PLUGIN_URL in tools.NO_SIGNIN_NOTE and tools.SIGNIN_PLUGIN_NAME in tools.NO_SIGNIN_NOTE
     assert "lookup_naics" in tools.NO_SIGNIN_NOTE and "search_contracts" in tools.NO_SIGNIN_NOTE

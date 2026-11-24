@@ -26,6 +26,10 @@ Award records may be incomplete (federal awards especially), so every award resu
 
 Every tool is read-only and needs no account (except `my_matches`, a hosted tool that exists only with account linking on; see Linked accounts): each declares `readOnlyHint`, `idempotentHint`, a title and `securitySchemes: [{"type": "noauth"}]` (in `_meta`). Results are structured: each tool publishes an `outputSchema` and returns `structuredContent`, with the same JSON as text for clients that read only text. Every result carries a `url` on matchawards.com (and a `sam_url` for federal notices), and the server asks the model to show them as markdown links. Links to matchawards.com carry `utm_source`, `utm_medium` and `utm_campaign` parameters naming the AI host the request came from (for example `utm_source=chatgpt`); links to other sites are left unchanged.
 
+### Changes in 1.1.9
+
+- `my_matches` (hosted, `MATCHAWARDS_CHATGPT_SIGNIN=0`): the answer to ChatGPT also points the user to the MatchAwards - Contract Matches plugin, which has sign-in, with its directory link.
+
 ### Changes in 1.1.8
 
 - `get_opportunity`: an id with no opportunity gets an answer that says where opportunity ids come from (`search_contracts`, `search_grants` and `search_jobs` results) and that an award id from `search_awards` or `get_company` is not one (show that award's `url` and `source_url` instead), in place of a bare "not found". The award tools, the award row's `id`, the `id` parameters of the opportunity tools and `show_results` say the same.
@@ -104,7 +108,7 @@ Cards are off by default. Set `MATCHAWARDS_WIDGETS=1` to list the resource and `
 
 A hosted endpoint runs at `https://matchawards.com/mcp`. Add it as a remote MCP server (connector) by URL, with nothing to install and no key:
 
-- **ChatGPT**: add a custom connector with the URL `https://matchawards.com/mcp`.
+- **ChatGPT**: install [MatchAwards - Contract Matches](https://chatgpt.com/plugins/plugin_asdk_app_6af31d069ea0819199c31d365895df1e) from the plugin directory (sign in to see your own matches), or add a custom connector with the URL `https://matchawards.com/mcp`.
 - **Claude** (claude.ai or Claude Desktop): Settings, Connectors, add a custom connector with the same URL. Claude Code: `claude mcp add --transport http matchawards https://matchawards.com/mcp`.
 - **Cursor**: in `mcp.json`, `{"mcpServers": {"matchawards": {"url": "https://matchawards.com/mcp"}}}`.
 
