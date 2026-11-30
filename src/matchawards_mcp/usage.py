@@ -226,6 +226,7 @@ class Metrics:
         "mcp_link_challenges_total": "Account-linking challenges (HTTP 401/403, or ChatGPT's tool result), by host "
                                      "(chatgpt, claude, other) and error.",
         "mcp_linked_calls_total": "Tool calls that ran with a linked account, by tool.",
+        "mcp_plugin_pointer_total": "Search results whose note pointed ChatGPT to the plugin with sign-in, by tool.",
     }
     HISTOGRAMS = {  # name -> (help, buckets)
         "mcp_tool_duration_seconds": ("Tool call latency in seconds, by tool.", BUCKETS),
@@ -237,6 +238,8 @@ class Metrics:
     }
     # Rendered only with account linking on, like the distinct "account" kind: off, /metrics is what it was without.
     LINK_ONLY = ("mcp_link_challenges_total", "mcp_linked_calls_total")
+    # Rendered only where ChatGPT's connection has no sign-in (linking.CHATGPT_SIGNIN off): the only place it can count.
+    SIGNIN_OFF_ONLY = ("mcp_plugin_pointer_total",)
     UNLABELLED = ("mcp_ledger_errors_total", "mcp_chatgpt_subjects_new_total")  # rendered as 0 before the first
 
     def __init__(self):
@@ -262,7 +265,7 @@ class Metrics:
             histograms = {k: list(v) for k, v in self.histograms.items()}
         lines, linked = [], linking.enabled()
         for name, text in self.HELP.items():
-            if name in self.LINK_ONLY and not linked:
+            if name in self.LINK_ONLY and not linked or name in self.SIGNIN_OFF_ONLY and linking.CHATGPT_SIGNIN:
                 continue
             lines += [f"# HELP {name} {text}", f"# TYPE {name} counter"]
             series = sorted((labels, n) for (metric, labels), n in counts.items() if metric == name)

@@ -398,3 +398,16 @@ def test_the_no_signin_note_says_it_is_not_an_error_and_falls_back_to_naics():
     assert "isn't available in this ChatGPT plugin" in tools.NO_SIGNIN_NOTE and "not an error" in tools.NO_SIGNIN_NOTE
     assert tools.SIGNIN_PLUGIN_URL in tools.NO_SIGNIN_NOTE and tools.SIGNIN_PLUGIN_NAME in tools.NO_SIGNIN_NOTE
     assert "lookup_naics" in tools.NO_SIGNIN_NOTE and "search_contracts" in tools.NO_SIGNIN_NOTE
+
+
+@pytest.mark.anyio
+async def test_without_chatgpt_signin_a_search_points_to_the_plugin_and_counts_it(linked, me_api, api, monkeypatch):
+    monkeypatch.setattr(linking, "CHATGPT_SIGNIN", False)
+    usage.metrics.counts.clear()
+    api.replies = [ok(page([1]))]
+    async with http() as hc:
+        r = await call(hc, name="search_contracts", ua=OPENAI_UA, arguments={"keyword": "roof"})
+    out = r.json()["result"]["structuredContent"]
+    assert out["note"].endswith(tools.PLUGIN_POINTER) and "_plugin_pointer" not in out
+    assert usage.metrics.counts[("mcp_plugin_pointer_total", (("tool", "search_contracts"),))] == 1
+    assert "mcp_plugin_pointer_total" in usage.metrics.render()

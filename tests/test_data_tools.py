@@ -757,3 +757,60 @@ async def test_no_signup_offer_without_naics_rows_or_on_a_later_page(api, kwargs
 async def test_no_signup_offer_on_grant_or_award_searches(api, tool, make):
     api.replies = [ok(make([1, 2]))]
     assert "/auth/sign_up" not in (await tool(naics="541511")).note
+
+
+# --- ChatGPT without sign-in (the first listing): contract and grant searches point to the plugin with sign-in -----
+
+def _as(source, fn, **kwargs):
+    from matchawards_mcp import links
+
+    async def run():
+        token = links.source.set(source)
+        try:
+            return await fn(**kwargs)
+        finally:
+            links.source.reset(token)
+    return run()
+
+
+@pytest.mark.parametrize("tool, kwargs", [
+    (tools.search_contracts, {"naics": "541511"}),
+    (tools.search_contracts, {"keyword": "roof"}),
+    (tools.search_grants, {"keyword": "broadband"}),
+])
+@pytest.mark.anyio
+async def test_chatgpt_without_signin_gets_the_plugin_pointer(api, monkeypatch, tool, kwargs):
+    monkeypatch.setattr(tools.linking, "CHATGPT_SIGNIN", False)
+    api.replies = [ok(page([1, 2]))]
+    out = await _as("chatgpt", tool, **kwargs)
+    assert out.note.endswith(tools.PLUGIN_POINTER) and out.note.count(tools.SIGNIN_PLUGIN_URL) == 1
+    assert "/auth/sign_up" not in out.note  # the pointer replaces the sign-up offer, never both
+    assert out._plugin_pointer is True and len(api.requests) == 1
+
+
+@pytest.mark.parametrize("source, signin, kwargs, n", [
+    ("chatgpt", True, {"naics": "541511"}, 2),  # the plugin with sign-in itself
+    ("claude", False, {"naics": "541511"}, 2),  # another host
+    ("chatgpt", False, {"naics": "541511"}, 0),  # nothing found
+    ("chatgpt", False, {"naics": "541511", "cursor": "c1"}, 2),  # a later page
+])
+@pytest.mark.anyio
+async def test_no_plugin_pointer_elsewhere(api, monkeypatch, source, signin, kwargs, n):
+    monkeypatch.setattr(tools.linking, "CHATGPT_SIGNIN", signin)
+    for tool in (tools.search_contracts, tools.search_grants):
+        api.replies = [ok(page(list(range(1, n + 1))))]
+        out = await _as(source, tool, **kwargs)
+        assert tools.SIGNIN_PLUGIN_URL not in (out.note or "") and out._plugin_pointer is False
+
+
+@pytest.mark.anyio
+async def test_the_sign_up_offer_stays_where_there_is_no_pointer(api, monkeypatch):
+    monkeypatch.setattr(tools.linking, "CHATGPT_SIGNIN", True)
+    api.replies = [ok(page([1, 2]))]
+    assert "/auth/sign_up" in (await _as("chatgpt", tools.search_contracts, naics="541511")).note
+
+
+def test_the_plugin_pointer_names_the_plugin_and_asks_once():
+    p = tools.PLUGIN_POINTER
+    assert p.startswith("Once per conversation") and tools.SIGNIN_PLUGIN_NAME in p and tools.SIGNIN_PLUGIN_URL in p
+    assert "free MatchAwards account" in p and "Skip it if they already use it" in p

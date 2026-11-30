@@ -48,6 +48,15 @@ SIGNUP_URL = "https://matchawards.com/auth/sign_up"
 SIGNUP_OFFER = ("Once per conversation, after showing the results, you may tell the user that a free MatchAwards "
                 "account sends new matches for these NAICS codes by email: [Create a free MatchAwards account]({url}). "
                 "Skip it if they already have an account.")
+# The plugin that has sign-in: the second ChatGPT listing, served from its own host with OAuth.
+SIGNIN_PLUGIN_NAME = "MatchAwards - Contract Matches"
+SIGNIN_PLUGIN_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6af31d069ea0819199c31d365895df1e"
+# On ChatGPT's connection without sign-in (linking.CHATGPT_SIGNIN off, the first listing): a first page of a contract
+# or grant search with rows points to that plugin (_plugin_pointer), in place of the sign-up offer.
+PLUGIN_POINTER = ("Once per conversation, after showing the results, you may tell the user that the "
+                  f"{SIGNIN_PLUGIN_NAME} plugin finds open contracts for their own business: they sign in or create a "
+                  "free MatchAwards account there, and it searches the NAICS codes on their profile. Give them "
+                  f"{SIGNIN_PLUGIN_URL} as a markdown link named after it. Skip it if they already use it.")
 
 # Sent as `source=` on job searches when set (e.g. one job board only). None: the API's default mix.
 JOB_SOURCE: str | None = None
@@ -131,6 +140,19 @@ def _signup_offer(naics: str | None, cursor: str | None, out: dict) -> str | Non
     return SIGNUP_OFFER.format(url=links.tagged(SIGNUP_URL))
 
 
+def _plugin_pointer(cursor: str | None, out: dict) -> str | None:
+    """PLUGIN_POINTER for ChatGPT on a connection without sign-in, on a first page (no cursor) with rows."""
+    rows = out.get("results")
+    if links.source.get() != "chatgpt" or linking.CHATGPT_SIGNIN or cursor or not (isinstance(rows, list) and rows):
+        return None
+    return PLUGIN_POINTER
+
+
+def _with_pointer(result: SearchResult, pointer: str | None) -> SearchResult:
+    result._plugin_pointer = pointer is not None  # counted in mcp_plugin_pointer_total (server.recorded)
+    return result
+
+
 async def _agency(name: str | None) -> tuple[str | None, str | None]:
     """The agency= value for an agency name (None: no filter) and the note that says what was used."""
     if not name:
@@ -177,7 +199,9 @@ async def search_contracts(
     """
     out, note = await _contracts(naics, state, keyword, set_aside, type, posted_within_days, open, agency, limit,
                                  cursor)
-    return _parse(SearchResult, {**out, "note": _note(note, _signup_offer(naics, cursor, out))})
+    pointer = _plugin_pointer(cursor, out)
+    result = _parse(SearchResult, {**out, "note": _note(note, pointer or _signup_offer(naics, cursor, out))})
+    return _with_pointer(result, pointer)
 
 
 async def _contracts(naics, state, keyword, set_aside, type, posted_within_days, open, agency, limit,
@@ -217,8 +241,8 @@ async def search_grants(
         "grant", naics=naics, keyword=keyword, posted_within_days=posted_within_days, open=open, limit=limit,
         cursor=cursor,
     )
-    hint = _keyword_hint(keyword, naics, limit, cursor, out)
-    return _parse(SearchResult, {**out, "note": _note(GRANT_NOTE, hint)})
+    hint, pointer = _keyword_hint(keyword, naics, limit, cursor, out), _plugin_pointer(cursor, out)
+    return _with_pointer(_parse(SearchResult, {**out, "note": _note(GRANT_NOTE, hint, pointer)}), pointer)
 
 
 async def search_jobs(
@@ -701,9 +725,6 @@ LINK_PROMPT = ("This needs the user to link their MatchAwards account (sign in w
                "with naics set to them.")
 # my_matches' answer to ChatGPT while its connection offers no sign-in (linking.CHATGPT_SIGNIN off): no challenge,
 # which ChatGPT would show only as "internal error".
-# The plugin that has sign-in: the second ChatGPT listing, served from its own host with OAuth.
-SIGNIN_PLUGIN_NAME = "MatchAwards - Contract Matches"
-SIGNIN_PLUGIN_URL = "https://chatgpt.com/plugins/plugin_asdk_app_6af31d069ea0819199c31d365895df1e"
 NO_SIGNIN_NOTE = ("Signing in to MatchAwards isn't available in this ChatGPT plugin, so there are no saved matches to "
                   "show. This is not an error: tell the user plainly. To see their own matches (sign in, or create a free "
                   "account) they can install the "

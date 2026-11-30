@@ -201,6 +201,8 @@ def _tool(srv: MCPServer, fn, title: str):
                 usage.metrics.observe("mcp_tool_result_rows", rows, tool=fn.__name__)
             if linked:
                 usage.metrics.inc("mcp_linked_calls_total", tool=fn.__name__)
+            if outcome == "ok" and getattr(result, "_plugin_pointer", False):
+                usage.metrics.inc("mcp_plugin_pointer_total", tool=fn.__name__)
             if outcome == "link_required":  # its error, as the tool chose it: insufficient_scope or invalid_token
                 usage.metrics.inc("mcp_link_challenges_total", host=link_host(req["ua"]),
                                   error=linking.INSUFFICIENT if auth == linking.INSUFFICIENT else linking.INVALID)

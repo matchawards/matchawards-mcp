@@ -133,6 +133,7 @@ class SearchResult(BaseModel):
     next_cursor: Text = None
     note: Text = None
     warning: Text = Field(None, description="Set when paging stopped early; the results so far are still valid.")
+    _plugin_pointer: bool = PrivateAttr(False)  # the note points ChatGPT to the plugin with sign-in
 
 
 class ProfileUsed(BaseModel):
