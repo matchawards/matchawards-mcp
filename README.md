@@ -26,10 +26,13 @@ Award records may be incomplete (federal awards especially), so every award resu
 
 Every tool is read-only and needs no account (except `my_matches`, a hosted tool that exists only with account linking on; see Linked accounts): each declares `readOnlyHint`, `idempotentHint`, a title and `securitySchemes: [{"type": "noauth"}]` (in `_meta`). Results are structured: each tool publishes an `outputSchema` and returns `structuredContent`, with the same JSON as text for clients that read only text. Every result carries a `url` on matchawards.com (and a `sam_url` for federal notices), and the server asks the model to show them as markdown links. Links to matchawards.com carry `utm_source`, `utm_medium` and `utm_campaign` parameters naming the AI host the request came from (for example `utm_source=chatgpt`); links to other sites are left unchanged.
 
+### Changes in 1.1.10
+
+- `search_contracts` and `search_grants` (hosted, `MATCHAWARDS_CHATGPT_SIGNIN=0`): a first page with results tells ChatGPT it may point the user, once per conversation, to the MatchAwards - Contract Matches plugin (own matches after sign-in or a free account), in place of the sign-up offer. Counted in `mcp_plugin_pointer_total`.
+
 ### Changes in 1.1.9
 
 - `my_matches` (hosted, `MATCHAWARDS_CHATGPT_SIGNIN=0`): the answer to ChatGPT also points the user to the MatchAwards - Contract Matches plugin, which has sign-in, with its directory link.
-- `search_contracts` and `search_grants` (hosted, `MATCHAWARDS_CHATGPT_SIGNIN=0`): a first page with results tells ChatGPT it may point the user, once per conversation, to the MatchAwards - Contract Matches plugin (own matches after sign-in or a free account), in place of the sign-up offer. Counted in `mcp_plugin_pointer_total`.
 
 ### Changes in 1.1.8
 
