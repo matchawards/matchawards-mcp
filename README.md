@@ -29,6 +29,7 @@ Every tool is read-only and needs no account (except `my_matches`, a hosted tool
 ### Changes in 1.1.9
 
 - `my_matches` (hosted, `MATCHAWARDS_CHATGPT_SIGNIN=0`): the answer to ChatGPT also points the user to the MatchAwards - Contract Matches plugin, which has sign-in, with its directory link.
+- `search_contracts` and `search_grants` (hosted, `MATCHAWARDS_CHATGPT_SIGNIN=0`): a first page with results tells ChatGPT it may point the user, once per conversation, to the MatchAwards - Contract Matches plugin (own matches after sign-in or a free account), in place of the sign-up offer. Counted in `mcp_plugin_pointer_total`.
 
 ### Changes in 1.1.8
 
@@ -297,6 +298,7 @@ When `MATCHAWARDS_METRICS_TOKEN` is set, a second listener in the same process (
 - `mcp_chatgpt_subjects_new_total` (counter): tool calls from a ChatGPT user whose fingerprint has no earlier row in the ledger (first seen within the retention window), checked by the ledger writer and counted once that write has committed. Needs `MATCHAWARDS_USAGE_SALT`, like the fingerprints; best-effort like other ledger writes (a failed write counts in `mcp_ledger_errors_total`, never in this).
 - `mcp_link_challenges_total{host,error}` (counter, listed only with account linking on): challenges sent, by `host` (`chatgpt`, `claude`, `other`) and `error` (`invalid_token`, `insufficient_scope`).
 - `mcp_linked_calls_total{tool}` (counter, listed only with account linking on): tool calls that ran with a linked account.
+- `mcp_plugin_pointer_total{tool}` (counter, listed only with `MATCHAWARDS_CHATGPT_SIGNIN=0`): search answers whose note offered ChatGPT the Contract Matches plugin. The note asks for once per conversation, so this counts offers sent, not pointers the user saw.
 
 ### Ops notes
 
